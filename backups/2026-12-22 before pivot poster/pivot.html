@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>The Pivot — Joe Eason | Futsal Position Analysis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .intro-split { background: var(--card); border: 1px solid var(--border-lt); border-radius: 14px; padding: 22px 30px; margin-top: 16px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; align-items: center; }
+    .intro-text .lead { font-size: 1rem; color: var(--text); line-height: 1.85; }
+    .intro-text .lead strong { color: var(--blue-deep); }
+    .intro-text .lead + .lead { margin-top: 14px; }
+    .intro-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .intro-facts span { font-size: 11px; font-weight: 700; color: var(--blue-deep); background: rgba(0,94,184,0.07); border: 1px solid var(--border-lt); border-radius: 999px; padding: 6px 13px; }
+    .intro-ef { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border-lt); }
+    .intro-ef img { width: 96px; height: auto; flex-shrink: 0; }
+    .intro-ef span { font-size: 12px; color: var(--text-muted); font-weight: 600; line-height: 1.5; }
+    .intro-photo { width: 100%; aspect-ratio: 1/1; max-width: 300px; margin: 0 auto; border-radius: 12px; overflow: hidden; background: linear-gradient(135deg, #0a1a2e, #1a2e4a); border: 1px solid var(--border-lt); box-shadow: 0 4px 14px rgba(0,32,64,0.10); display: flex; align-items: center; justify-content: center; }
+    .intro-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 90%; }
+    .intro-photo .ph { color: rgba(255,255,255,0.45); text-align: center; padding: 24px; }
+    .intro-photo .ph i { font-size: 1.4rem; display: block; margin-bottom: 8px; opacity: 0.55; }
+    .intro-photo .ph span { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+
+    .watch { margin-top: 22px; scroll-margin-top: 70px; }
+    .watch-head { text-align: center; max-width: 720px; margin: 0 auto 16px; }
+    .watch-kicker { font-size: 10.5px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--amber); }
+    .watch-head h2 { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.05; margin-top: 4px; }
+    .watch-head p { font-size: 14px; color: rgba(255,255,255,0.85); margin-top: 6px; }
+    .watch-embed { position: relative; display: block; max-width: 860px; margin: 0 auto; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 10px 30px rgba(0,0,0,0.35); cursor: pointer; border: 1px solid rgba(255,255,255,0.15); }
+    .watch-embed img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
+    .watch-embed:hover img { transform: scale(1.03); }
+    .watch-embed .watch-pl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.18); transition: background 0.15s; }
+    .watch-embed:hover .watch-pl { background: rgba(0,0,0,0.05); }
+    .watch-embed .watch-pl i { width: 74px; height: 74px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; padding-left: 5px; box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+    .watch-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .watch-more { text-align: center; margin-top: 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: rgba(255,255,255,0.82); }
+    .watch-more i { color: var(--amber); margin-right: 7px; }
+    .switch { margin-top: 20px; scroll-margin-top: 84px; }
+    .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 20px; }
+    .tabs-3 { grid-template-columns: repeat(3, 1fr); margin-bottom: 24px; }
+    .tab-group { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 20px 20px 4px; margin-bottom: 22px; }
+    .tab-group-head { margin-bottom: 14px; }
+    .tg-kicker { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; color: var(--amber); }
+    .tg-title { font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; color: #fff; line-height: 1.05; margin-top: 3px; text-transform: uppercase; letter-spacing: 0.3px; }
+    .tg-sub { font-size: 12px; color: rgba(255,255,255,0.78); margin-top: 3px; }
+    .tab { position: relative; cursor: pointer; background: var(--card); border: 1.5px solid var(--border-lt); border-radius: 10px; overflow: hidden; text-align: left; padding: 0; font-family: inherit; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s; box-shadow: 0 1px 4px rgba(0,32,64,0.06); }
+    .tab:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,32,64,0.14); border-color: var(--red); }
+    .tab.active { border-color: var(--amber); box-shadow: 0 6px 16px rgba(206,17,38,0.18); }
+    .tab.active::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 10px solid var(--amber); }
+    .tab-thumb { position: relative; aspect-ratio: 16/9; background: linear-gradient(135deg, #1a3866, #0d1f3a); overflow: hidden; }
+    .tab-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tab-thumb .tp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .tab-thumb .tp i { width: 26px; height: 26px; border-radius: 50%; background: rgba(206,17,38,0.92); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 8px; padding-left: 1px; box-shadow: 0 2px 6px rgba(0,0,0,0.45); }
+    .tab-num { position: absolute; top: 4px; left: 7px; font-family: var(--font-display); font-size: 12px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.75); z-index: 2; }
+    .tab-title { padding: 6px 10px 8px; font-size: 10px; font-weight: 800; color: var(--text); line-height: 1.25; min-height: 36px; background: var(--card); text-transform: uppercase; letter-spacing: 0.3px; }
+    .tab.active .tab-title { color: var(--red-deep); background: rgba(255,185,29,0.08); }
+
+    /* Distinct Coach tab — amber-bordered, off to the side */
+    .tab-extra-wrap { display: flex; justify-content: center; margin: -6px 0 24px; }
+    .tab-coach { background: var(--card); border: 1.5px solid var(--amber); border-radius: 10px; padding: 12px 22px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-family: inherit; box-shadow: 0 2px 6px rgba(0,32,64,0.06); transition: background 0.15s, transform 0.15s, box-shadow 0.15s; }
+    .tab-coach:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,32,64,0.14); }
+    .tab-coach.active { background: var(--amber); box-shadow: 0 6px 16px rgba(255,185,29,0.35); position: relative; }
+    .tab-coach.active::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-top: 10px solid var(--amber); }
+    .tab-coach i { color: var(--amber-deep); font-size: 1.1rem; }
+    .tab-coach.active i { color: var(--blue-deep); }
+    .tab-coach .c-eyebrow { display: block; font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 2px; }
+    .tab-coach.active .c-eyebrow { color: var(--blue-deep); }
+    .tab-coach .c-title { display: block; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1; }
+    .tab-coach.active .c-title { color: var(--blue-deep); }
+    .tab-coach .c-desc { display: block; font-size: 11px; font-weight: 600; color: var(--text-sec); line-height: 1.45; margin-top: 5px; max-width: 560px; text-transform: none; letter-spacing: 0; }
+    .tab-coach.active .c-desc { color: var(--blue-deep); }
+    /* Pride DNA top row: heading over video 1, Emotional Intelligence button stretched over videos 2–3 */
+    .pp-top { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: stretch; margin-bottom: 8px; }
+    .pp-top .tab-group-head { grid-column: 1; margin-bottom: 0; align-self: center; }
+    .pp-top .tab-coach { grid-column: 2 / 4; width: 100%; justify-content: flex-start; padding: 14px 22px; }
+
+    .panels { position: relative; }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border-lt); border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.15); animation: fade 0.22s ease; scroll-margin-top: 84px; }
+    .panel.active { display: block; }
+    .panel.flash { animation: panelpulse 1.1s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes panelpulse { 0% { box-shadow: 0 0 0 3px var(--amber), 0 8px 22px rgba(0,0,0,0.2); } 65% { box-shadow: 0 0 0 3px rgba(255,185,29,0.4), 0 8px 22px rgba(0,0,0,0.2); } 100% { box-shadow: 0 4px 14px rgba(0,0,0,0.15); } }
+
+    .case { padding: 32px 36px 28px; scroll-margin-top: 70px; }
+    .case-banner { display: flex; align-items: baseline; gap: 16px; padding-bottom: 16px; margin-bottom: 20px; border-bottom: 1px solid var(--border-lt); }
+    .case-banner .num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--red); line-height: 1; opacity: 0.9; flex-shrink: 0; }
+    .case-banner .heads { display: flex; flex-direction: column; gap: 2px; }
+    .case-banner h3 { font-size: 1.35rem; font-weight: 800; color: var(--text); letter-spacing: -0.3px; line-height: 1.15; }
+    .case-banner .role { font-size: 11px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 1.5px; }
+    .case-lead { font-size: 1rem; color: var(--text); line-height: 1.7; max-width: 760px; margin-bottom: 22px; }
+    .case-lead strong { color: var(--blue-deep); }
+
+    .ef-quote { background: linear-gradient(135deg, rgba(206,17,38,0.06), rgba(206,17,38,0.02)); border-left: 4px solid var(--red); border-radius: 10px; padding: 18px 22px; margin-bottom: 22px; display: flex; align-items: center; gap: 18px; }
+    .ef-quote .ef-logo { flex-shrink: 0; width: 88px; }
+    .ef-quote .ef-logo img { width: 100%; height: auto; display: block; }
+    .ef-quote .ef-body { min-width: 0; flex: 1; }
+    .ef-quote .k { font-size: 9.5px; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 6px; }
+    .ef-quote .t { font-size: 0.92rem; color: var(--text); line-height: 1.55; font-weight: 600; font-style: italic; }
+    @media (max-width: 520px) { .ef-quote { flex-direction: column; align-items: flex-start; gap: 12px; } .ef-quote .ef-logo { width: 96px; } .ef-vid { width: 100%; max-width: 260px; } }
+
+    .ef-vid { position: relative; display: block; flex-shrink: 0; width: 150px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #000; box-shadow: 0 3px 12px rgba(0,32,64,0.22); cursor: pointer; }
+    .ef-vid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.2s; }
+    .ef-vid .pl { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.12); transition: background 0.15s; }
+    .ef-vid .pl i { width: 38px; height: 38px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; padding-left: 2px; box-shadow: 0 3px 10px rgba(0,0,0,0.4); }
+    .ef-vid:hover img { transform: scale(1.05); }
+    .ef-vid:hover .pl { background: rgba(0,0,0,0.03); }
+
+    .case-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-bottom: 22px; }
+    .case-stat { padding: 12px 12px; text-align: center; background: rgba(0,94,184,0.05); border: 1px solid var(--border-lt); border-radius: 8px; }
+    .case-stat .v { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--blue-deep); line-height: 1; }
+    .case-stat .l { font-size: 9.5px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 4px; }
+    .case-stat .b { display: inline-block; margin-top: 4px; padding: 2px 6px; border-radius: 6px; font-size: 8.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; background: rgba(0,103,71,0.10); color: var(--green); }
+    .case-stat.feat { background: linear-gradient(135deg, var(--red), var(--red-deep)); border-color: var(--red); }
+    .case-stat.feat .v, .case-stat.feat .l { color: #fff; }
+    .case-stat.feat .l { color: rgba(255,255,255,0.85); }
+    .case-stats.cs6 { grid-template-columns: repeat(6, 1fr); }
+    /* Athletic Dominance: onward links to the full testing and the S&C reference */
+    .ad-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: -8px 0 22px; }
+    .ad-link { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border: 1.5px solid var(--border-lt); border-radius: 10px; background: #fff; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s, box-shadow .15s; }
+    .ad-link:hover { border-color: var(--red); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,32,64,.10); }
+    .ad-link > i:first-child { font-size: 1.15rem; color: var(--red); flex-shrink: 0; width: 22px; text-align: center; }
+    .ad-link span { font-size: .8rem; color: var(--text-sec); line-height: 1.4; flex: 1; min-width: 0; }
+    .ad-link span strong { display: block; font-size: .88rem; color: var(--blue-deep); font-weight: 800; margin-bottom: 1px; }
+    .ad-link .ar { font-size: .8rem; color: var(--text-muted); }
+    @media (max-width: 700px) { .ad-links { grid-template-columns: 1fr; } }
+    @media (max-width: 720px){ .case-stats.cs6 { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 430px){ .case-stats.cs6 { grid-template-columns: repeat(2, 1fr); } }
+    .case-stat.cs-speed { background: rgba(0,94,184,0.06); border: 1px solid var(--border-lt); border-top: 3px solid var(--blue); }
+    .case-stat.cs-jump  { background: rgba(255,185,29,0.13); border: 1px solid var(--border-lt); border-top: 3px solid var(--amber); }
+    .case-stat.cs-phys  { background: rgba(206,17,38,0.06); border: 1px solid var(--border-lt); border-top: 3px solid var(--red); }
+    .case-stat.cs-speed .v { color: var(--blue-deep); }
+    .case-stat.cs-jump .v  { color: #8a6412; }
+    .case-stat.cs-phys .v  { color: var(--red); }
+
+    .case-quotes { display: grid; gap: 10px; margin-bottom: 22px; }
+    .case-quote { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 8px; background: #fafbfc; border: 1px solid var(--border-lt); border-left: 3px solid var(--blue); }
+    .case-quote .cq-logo { flex-shrink: 0; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
+    .case-quote .cq-logo img { max-width: 100%; max-height: 44px; width: auto; height: auto; object-fit: contain; }
+    .case-quote .cq-logo img.round { border-radius: 8px; }
+    .case-quote .cq-logo .scout-badge { width: 40px; height: 40px; border-radius: 50%; background: rgba(0,94,184,0.10); display: flex; align-items: center; justify-content: center; }
+    .case-quote .cq-logo .scout-badge i { color: var(--blue); font-size: 15px; }
+    .case-quote .cq-body { min-width: 0; }
+    .case-quote .k { display: inline-block; margin-bottom: 8px; padding: 2px 7px; border-radius: 6px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; background: rgba(0,94,184,0.10); color: var(--blue); }
+    .case-quote .q { font-size: 0.86rem; color: var(--text-sec); line-height: 1.65; font-style: italic; margin-bottom: 6px; }
+    .case-quote .a { font-size: 0.78rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .cq-ref { display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; font-size: 0.7rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none; }
+    .cq-ref i { font-size: 0.72rem; }
+    .cq-ref:hover { text-decoration: underline; }
+    .case-analysis { max-width: 760px; }
+    .case-analysis p { font-size: 0.9rem; color: var(--text-sec); line-height: 1.75; margin-bottom: 12px; }
+
+    /* COACH panel — Psychological Robustness, amber-accented, quote-driven */
+    .panel.coach { border-left: 4px solid var(--amber); }
+    .coach-lead { max-width: 760px; margin: 0 0 22px; font-size: 1rem; color: var(--text); line-height: 1.75; }
+    .coach-lead strong { color: var(--amber-deep); }
+    .coach-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); grid-auto-rows: 1fr; gap: 12px; }
+    .coach-card { display: flex; flex-direction: column; padding: 18px 20px; background: #fafbfc; border: 1px solid var(--border-lt); border-left: 3px solid var(--amber); border-radius: 8px; }
+    .coach-card .k { display: inline-block; align-self: flex-start; margin-bottom: 8px; padding: 2px 7px; border-radius: 6px; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; background: rgba(255,185,29,0.15); color: var(--amber-deep); }
+    .coach-card .q { font-size: 0.87rem; color: var(--text-sec); line-height: 1.7; font-style: italic; margin-bottom: 14px; }
+    .coach-card .foot { margin-top: auto; display: flex; align-items: flex-start; gap: 12px; padding-top: 12px; border-top: 1px solid var(--border-lt); }
+    .coach-card .foot .badge { width: 42px; height: 42px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .coach-card .foot .badge img { max-width: 100%; max-height: 42px; width: auto; height: auto; object-fit: contain; }
+    .coach-card .foot .badge img.round { border-radius: 8px; }
+    .coach-card .who { min-width: 0; min-height: 4.2rem; }
+    .coach-card .a { font-size: 0.78rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .coach-card .src { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; margin-top: 2px; line-height: 1.35; height: 2.7em; overflow: hidden; }
+    .coach-card .cc-ref { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 0.68rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.5px; text-decoration: none; }
+    .coach-card .cc-ref i { font-size: 0.7rem; }
+    .coach-card .cc-ref:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      .intro-split { grid-template-columns: 1fr; gap: 24px; }
+      .intro-photo { max-width: 320px; margin: 0 auto; }
+      .tabs { grid-template-columns: repeat(3, 1fr); }
+      .pp-top { grid-template-columns: 1fr; }
+      .pp-top .tab-coach { grid-column: 1; }
+    }
+    @media (max-width: 520px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .case { padding: 24px 22px 20px; }
+    }
+    /* DNA framework key + colour-coded groups (echoes the homepage house) */
+    .dna-frame-key { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 14px; padding: 16px 20px; margin-bottom: 20px; }
+    .dna-frame-key .dfk-lead { font-size: 12px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 13px; }
+    .dna-frame-key .dfk-lead i { color: var(--amber); margin-right: 7px; }
+    .dna-frame-key .dfk-lead strong { color: var(--amber); }
+    .dfk-parts { display: flex; align-items: stretch; gap: 12px; flex-wrap: wrap; }
+    .dfk-part { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 5px; padding: 13px 16px; border-radius: 10px; font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; color: #fff; }
+    .dfk-part small { font-family: var(--font-display); font-weight: 600; font-size: 10.5px; letter-spacing: 0.2px; text-transform: none; color: rgba(255,255,255,0.82); }
+    .dfk-part.role { background: rgba(90,169,230,0.15); border-left: 4px solid #5aa9e6; }
+    .dfk-part.pillars { background: rgba(255,185,29,0.14); border-left: 4px solid var(--amber); }
+    .dfk-plus { align-self: center; font-family: var(--font-display); font-size: 1.5rem; color: rgba(255,255,255,0.5); font-weight: 700; }
+    .tab-group.grp-role { border-top: 3px solid #5aa9e6; }
+    .tab-group.grp-pillars { border-top: 3px solid var(--amber); }
+    @media (max-width: 620px) { .dfk-part { min-width: 0; } .dfk-plus { display: none; } }
+    .coach-sub { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.4px; color: var(--amber-deep); margin: 26px 0 12px; }
+    .coach-ev { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .coach-ev .ce-block { background: #fafbfc; border: 1px solid var(--border-lt); border-left: 3px solid var(--amber); border-radius: 8px; padding: 16px 18px; }
+    .coach-ev .ce-block.wide { grid-column: 1 / -1; }
+    .coach-ev .ce-block .h { display: flex; align-items: center; gap: 9px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 7px; }
+    .coach-ev .ce-block .h i { color: var(--amber-deep); font-size: 0.95rem; width: 22px; text-align: center; }
+    .coach-ev .ce-block p { font-size: 0.86rem; color: var(--text-sec); line-height: 1.6; margin: 0; }
+    .coach-ev .ce-block p strong { color: var(--blue-deep); }
+    @media (max-width: 640px) { .coach-ev { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) {
+      .case { padding: 20px 15px 18px; }
+      .case-banner { gap: 10px; }
+      .case-banner .num { font-size: 1.6rem; }
+      .case-banner h3 { font-size: 1.1rem; }
+      .case-lead, .coach-lead { font-size: 0.94rem; }
+      .tab-group { padding: 14px 13px 4px; }
+      .tg-title { font-size: 1.3rem; }
+      .intro-split { padding: 26px 20px; }
+    }
+    /* Pivot master-detail: clickable house selector + swapping detail */
+    .pv-layout { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+    .pv-selector { position: sticky; top: 70px; }
+    .pv-gable { display: block; width: 100%; height: 28px; }
+    .pv-gable svg { display: block; width: 100%; height: 100%; }
+    .pv-cell { position: relative; display: flex; align-items: center; gap: 11px; width: 100%; text-align: left; font-family: inherit; cursor: pointer; background: #082047; border: 1.5px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 10px 12px; color: #fff; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+    .pv-cell:hover { border-color: #fff; transform: translateY(-1px); }
+    .pv-cell.active { border-color: var(--amber); background: #0c2c5e; box-shadow: 0 0 0 1px var(--amber) inset; }
+    .pv-cell .ic { width: 34px; height: 34px; border-radius: 9px; background: rgba(255,255,255,0.10); display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--amber); flex-shrink: 0; }
+    .pv-cell .tx { display: flex; flex-direction: column; min-width: 0; }
+    .pv-cell .role { font-size: 8px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; color: var(--amber); }
+    .pv-cell .name { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; line-height: 1.08; color: #fff; margin-top: 1px; }
+    .pv-roof { background: linear-gradient(90deg, #3d0f19, #591320); }
+    .pv-roof .ic { background: rgba(255,185,29,0.18); }
+    .pv-walls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0; }
+    .pv-walls .pv-cell { flex-direction: column; align-items: flex-start; gap: 7px; }
+    .pv-walls .pv-cell .name { font-size: 0.8rem; }
+    .pv-roles { margin-top: 16px; }
+    .pv-roles-h { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+    .pv-roles-h .bar { width: 4px; height: 30px; background: #5aa9e6; border-radius: 2px; flex-shrink: 0; }
+    .pv-roles-h .k { display: block; font-size: 8.5px; font-weight: 800; letter-spacing: 1.4px; text-transform: uppercase; color: #8cc4ec; }
+    .pv-roles-h .t { display: block; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #fff; text-transform: uppercase; line-height: 1.05; }
+    .pv-roles .pv-cell { border-color: rgba(90,169,230,0.4); margin-bottom: 6px; }
+    .pv-roles .pv-cell .ic { background: rgba(90,169,230,0.16); color: #8cc4ec; }
+    .pv-roles .pv-cell .role { color: #8cc4ec; }
+    .pv-roles .pv-cell.active { border-color: var(--amber); background: #0c2c5e; }
+    .pv-detail { min-width: 0; }
+    @media (max-width: 900px) {
+      .pv-layout { grid-template-columns: 1fr; gap: 16px; }
+      .pv-selector { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a href="index.html" class="nav-brand">Joe <em>Eason</em></a>
+    <button class="nav-ham" id="navHam"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pivot.html" class="on">The Pivot</a></li>
+      <li><a href="physical.html">Physical</a></li>
+      <li><a href="journey.html">Journey</a></li>
+      <li><a href="record.html">Record</a></li>
+      <li><a href="bio.html">Bio</a></li>      <li><a href="references.html">References</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="pg-header">
+  <div class="wrap">
+    <div class="pg-label">Position Analysis</div>
+    <h1>The Pivot</h1>
+    <p>England Futsal's Pride DNA sets four pillars every player is judged on, plus role-specific attributes for the pivot. Here is Joe against all of them — on film where it shows, in testimony where it can't.</p>
+  </div>
+</div>
+
+<div class="wrap" style="padding-bottom: 60px;">
+
+  <div class="intro-split fi">
+    <div class="intro-text">
+      <p class="lead">Joe plays pivot for <strong>Newcastle Futsal</strong> in the National Futsal Series. His coach last season at Team Sunderland, <strong>Tony Loftus</strong>, described him as an athletic, physically strong, technically excellent pivot who can protect the ball, beat players 1v1 and finish.</p>
+      <p class="lead" style="font-size:0.9rem;">Tap any part of the <strong>Pride DNA house</strong> below — the four pillars, plus the pivot's role-specific attributes — to see Joe's evidence for it on the right.</p>
+      <div class="intro-facts">
+        <span>18 years</span>
+        <span>6'2" · 85kg</span>
+        <span>Two-footed</span>
+        <span>8 goals · 7 apps</span>
+        <span>NFS Tier 2 North</span>
+      </div>
+    </div>
+    <div class="intro-photo">
+      <img src="img/pivot-intro.jpg" alt="Joe Eason shielding the ball" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="ph" style="display:none; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%;">
+        <i class="fas fa-camera"></i><span>Hero Photo</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="watch fi" id="watch">
+    <div class="watch-head">
+      <div class="watch-kicker">Highlights film · 7 min</div>
+      <h2>The Making of a Pivot</h2>
+      <p>A highlights package of Joe across England Futsal's Pride DNA — a quick overview, not the full detail. For the evidence on each competency, explore the Pride DNA house below.</p>
+    </div>
+    <a class="watch-embed" id="watchEmbed" role="button" tabindex="0" aria-label="Play the highlights film">
+      <img src="img/poster-making-of-a-pivot.jpg" alt="The Making of a Pivot — highlights film">
+      <span class="watch-pl"><i class="fas fa-play"></i></span>
+    </a>
+    <div class="watch-more"><i class="fas fa-chevron-down"></i> Explore each competency in the Pride DNA house below</div>
+  </section>
+
+  <div class="switch fi" id="analysis">
+    <div class="pv-layout">
+      <div class="pv-selector">
+        <div class="pv-house">
+          <div class="pv-gable" aria-hidden="true"><svg viewBox="0 0 640 46" preserveAspectRatio="none"><polygon points="320,3 637,44 3,44" fill="#4a111c" stroke="#CE1126" stroke-width="3"/></svg></div>
+          <button class="pv-cell pv-roof active" data-target="coach" type="button"><span class="ic"><i class="fas fa-brain"></i></span><span class="tx"><span class="role">Roof · Emotional Intelligence</span><span class="name">The Part You Can't Coach</span></span></button>
+          <div class="pv-walls">
+            <button class="pv-cell" data-target="6" type="button"><span class="ic"><i class="fas fa-star"></i></span><span class="tx"><span class="role">Wall</span><span class="name">Technical Excellence</span></span></button>
+            <button class="pv-cell" data-target="5" type="button"><span class="ic"><i class="fas fa-eye"></i></span><span class="tx"><span class="role">Wall</span><span class="name">Game Sense</span></span></button>
+          </div>
+          <button class="pv-cell pv-found" data-target="1" type="button"><span class="ic"><i class="fas fa-dumbbell"></i></span><span class="tx"><span class="role">Foundation</span><span class="name">Athletic Dominance</span></span></button>
+        </div>
+        <div class="pv-roles">
+          <div class="pv-roles-h"><span class="bar"></span><span><span class="k">Pride DNA · Role-Specific</span><span class="t">The Pivot</span></span></div>
+          <button class="pv-cell prole" data-target="2" type="button"><span class="ic"><i class="fas fa-bullseye"></i></span><span class="tx"><span class="role">Role</span><span class="name">Constant Threat</span></span></button>
+          <button class="pv-cell prole" data-target="3" type="button"><span class="ic"><i class="fas fa-shield-halved"></i></span><span class="tx"><span class="role">Role</span><span class="name">Retains Under Pressure</span></span></button>
+          <button class="pv-cell prole" data-target="4" type="button"><span class="ic"><i class="fas fa-bolt"></i></span><span class="tx"><span class="role">Role</span><span class="name">First-Line Press</span></span></button>
+        </div>
+      </div>
+      <div class="pv-detail">
+      <div class="panels">
+
+      <div class="panel" data-panel="1" id="p1">
+        <div class="case">
+          <div class="case-banner"><div class="heads"><span class="role">Pride DNA · Athletic Dominance</span><h3>Athletic dominance across all areas of the court</h3></div></div>
+          <p class="case-lead">The pivot has to <strong>own the physical exchange</strong> — absorb contact, stay up, set the ball. On a 40m court, there's nowhere to hide from it.</p>
+          <div class="ef-quote"><div class="ef-logo"><img src="img/ENG_FUTSAL_HORIZONTAL_RED-e1668661165486-768x362.webp" alt="England Futsal"></div><div class="ef-body"><div class="k">England Futsal · Pride DNA</div><div class="t">"Efficient and effective mover."</div></div><a class="ef-vid" data-dna="athletic-dominance" role="button" tabindex="0" aria-label="Watch Athletic Dominance highlights"><img src="img/tile-athletic-dominance.jpg" style="object-position:50% 15%" alt="Athletic Dominance highlights" loading="lazy"><span class="pl"><i class="fas fa-play"></i></span></a></div>
+          <div class="case-stats cs6">
+            <div class="case-stat cs-speed"><div class="v">0.91s</div><div class="l">5m Sprint</div><span class="b">Elite</span></div>
+            <div class="case-stat cs-speed"><div class="v">34 km/h</div><div class="l">Top Speed</div><span class="b">Elite</span></div>
+            <div class="case-stat cs-jump"><div class="v">305cm</div><div class="l">Broad Jump</div><span class="b">Elite</span></div>
+            <div class="case-stat cs-jump"><div class="v">60.1cm</div><div class="l">CMJ</div><span class="b">Elite</span></div>
+            <div class="case-stat cs-phys"><div class="v">85kg</div><div class="l">Frame</div></div>
+            <div class="case-stat cs-phys"><div class="v">3.7&times;BW</div><div class="l">Mid-Thigh Pull</div></div>
+          </div>
+          <div class="ad-links">
+            <a class="ad-link" href="physical.html#tests"><i class="fas fa-chart-column"></i><span><strong>The Physical Base</strong>Test results, what the numbers mean &amp; the tests on film</span><i class="fas fa-arrow-right ar"></i></a>
+            <a class="ad-link" href="docs/reference-moore.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i><span><strong>PROformance reference</strong>Lee Moore MSc ASCC &middot; 9 years coaching Joe</span><i class="fas fa-arrow-right ar"></i></a>
+          </div>
+          <div class="case-quotes">
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/UOS.jpg" class="round" alt="Team Sunderland"></div>
+              <div class="cq-body"><span class="k">Coach · Team Sunderland IPDP</span><p class="q">"Strong physical presence and ball protection."</p><p class="a">Tony Loftus · Team Sunderland Head Coach</p></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-df-coaching.svg" alt="DF Coaching"></div>
+              <div class="cq-body"><span class="k">Coach · DF Coaching</span><p class="q">"Physically he is, for want of a better term, 'a machine' — with strength, pace, power and stamina to boot."</p><p class="a">Danny Fowler · UEFA A, Middlesbrough Academy</p><a class="cq-ref" href="docs/reference-fowler.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></div>
+              <div class="cq-body"><span class="k">Reference · 11 years</span><p class="q">"He has developed into an extremely quick, strong and physical athlete… he can dominate physically due to his height, pace and strength."</p><p class="a">Mark Hodgson · Brazilian Soccer Schools</p><a class="cq-ref" href="docs/reference-hodgson.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+          </div>          <div class="case-analysis"><p>Verified elite jump and lateral-power numbers underneath a 6'2", 85kg frame.</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="2" id="p2">
+        <div class="case">
+          <div class="case-banner"><div class="heads"><span class="role">Pride DNA · Pivot Role-Specific</span><h3>A constant threat receiving, turning and shooting in the final third</h3></div></div>
+          <p class="case-lead">The pivot's core job on the ball. <strong>Receive, turn, shoot</strong> — a permanent threat every time possession arrives in the attacking third.</p>
+          <div class="ef-quote"><div class="ef-logo"><img src="img/ENG_FUTSAL_HORIZONTAL_RED-e1668661165486-768x362.webp" alt="England Futsal"></div><div class="ef-body"><div class="k">England Futsal · Pride DNA</div><div class="t">"Possess a constant threat through receiving, turning and shooting in the final third."</div></div><a class="ef-vid" data-dna="constant-threat" role="button" tabindex="0" aria-label="Watch Constant Threat highlights"><img src="img/tile-constant-threat.jpg" style="object-position:50% 15%" alt="Constant Threat highlights" loading="lazy"><span class="pl"><i class="fas fa-play"></i></span></a></div>
+          <div class="case-stats">
+            <div class="case-stat feat"><div class="v">8</div><div class="l">NFS Goals · 2025/26</div></div>
+            <div class="case-stat"><div class="v">7</div><div class="l">Appearances</div></div>
+            <div class="case-stat"><div class="v">Two-footed</div><div class="l">Either side</div></div>
+          </div>
+          <div class="case-quotes">
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/UOS.jpg" class="round" alt="Team Sunderland"></div>
+              <div class="cq-body"><span class="k">Coach · Team Sunderland IPDP</span><p class="q">"Positive 1v1 dribbling and finishing ability."</p><p class="a">Tony Loftus · Team Sunderland Head Coach</p></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></div>
+              <div class="cq-body"><span class="k">Reference · 11 years</span><p class="q">"Able to turn away from defenders, protecting the ball with great ease, as well as drive forwards into space with the ability to beat defenders in 1v1 situations."</p><p class="a">Mark Hodgson · Brazilian Soccer Schools</p><a class="cq-ref" href="docs/reference-hodgson.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/badge-national-league.png" alt="The National League"></div>
+              <div class="cq-body"><span class="k">Scout report</span><p class="q">"He is a threat with the ball, can pick a hard pass, play through the lines, and judges his attacking runs well."</p><p class="a">David Banjura · Former National League Chief Scout</p></div>
+            </div>
+          </div>          <div class="case-analysis"><p>Eight goals from seven appearances in his first NFS season. Verified on The FA's NFS platform.</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="3" id="p3">
+        <div class="case">
+          <div class="case-banner"><div class="heads"><span class="role">Pride DNA · Pivot Role-Specific</span><h3>Effectively retains possession under pressure</h3></div></div>
+          <p class="case-lead">The pivot is the team's <strong>focal point</strong>. Retaining under pressure isn't just holding — it's absorbing contact, staying up, and setting the ball back cleanly so the team plays through you rather than around you.</p>
+          <div class="ef-quote"><div class="ef-logo"><img src="img/ENG_FUTSAL_HORIZONTAL_RED-e1668661165486-768x362.webp" alt="England Futsal"></div><div class="ef-body"><div class="k">England Futsal · Pride DNA</div><div class="t">"Effectively retains possession under pressure."</div></div><a class="ef-vid" data-dna="retains-under-pressure" role="button" tabindex="0" aria-label="Watch Retains Under Pressure highlights"><img src="img/tile-retains-under-pressure.jpg" style="object-position:50% 70%" alt="Retains Under Pressure highlights" loading="lazy"><span class="pl"><i class="fas fa-play"></i></span></a></div>
+          <div class="case-quotes">
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/UOS.jpg" class="round" alt="Team Sunderland"></div>
+              <div class="cq-body"><span class="k">Coach · Team Sunderland IPDP</span><p class="q">"Athletic, physically strong, technically excellent pivot who can protect the ball, beat players 1v1 and finish."</p><p class="a">Tony Loftus · Team Sunderland Head Coach</p></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></div>
+              <div class="cq-body"><span class="k">Reference · 11 years</span><p class="q">"He is very rarely flustered when under pressure and is able to turn away from defenders, protecting the ball, with great ease."</p><p class="a">Mark Hodgson · Brazilian Soccer Schools</p><a class="cq-ref" href="docs/reference-hodgson.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/sheffield-united-logo-footylogos.png" alt="Sheffield United FC"></div>
+              <div class="cq-body"><span class="k">Scout report</span><p class="q">"Confident to receive under pressure. Showed a high level of responsibility."</p><p class="a">Richard Eyley · Scout, Sheffield United FC</p></div>
+            </div>
+          </div>          <div class="case-analysis"><p>Retention under pressure is the explicit focus of Joe's current IPDP — coach priorities include "make hold-up play more consistent under pressure" and "recognise earlier whether to hold, set, turn or finish".</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="4" id="p4">
+        <div class="case">
+          <div class="case-banner"><div class="heads"><span class="role">Pride DNA · Pivot Role-Specific</span><h3>Demonstrates athleticism and an understanding to press effectively at the first line</h3></div></div>
+          <p class="case-lead">The pivot is the team's <strong>furthest-forward defender</strong>. Press intensity plus positional understanding — knowing which passing line to close and when.</p>
+          <div class="ef-quote"><div class="ef-logo"><img src="img/ENG_FUTSAL_HORIZONTAL_RED-e1668661165486-768x362.webp" alt="England Futsal"></div><div class="ef-body"><div class="k">England Futsal · Pride DNA</div><div class="t">"Demonstrates athleticism and an understanding to press effectively at the first line."</div></div><a class="ef-vid" data-dna="first-line-press" role="button" tabindex="0" aria-label="Watch First-Line Press highlights"><img src="img/tile-first-line-press.jpg" style="object-position:50% 30%" alt="First-Line Press highlights" loading="lazy"><span class="pl"><i class="fas fa-play"></i></span></a></div>
+          <div class="case-stats cs6">
+            <div class="case-stat cs-speed"><div class="v">0.91s</div><div class="l">5m Sprint</div><span class="b">Elite</span></div>
+            <div class="case-stat cs-speed"><div class="v">34 km/h</div><div class="l">Top Speed</div><span class="b">Elite</span></div>
+            <div class="case-stat cs-jump"><div class="v">305cm</div><div class="l">Broad Jump</div><span class="b">Elite</span></div>
+            <div class="case-stat cs-jump"><div class="v">60.1cm</div><div class="l">CMJ</div><span class="b">Elite</span></div>
+            <div class="case-stat cs-phys"><div class="v">85kg</div><div class="l">Frame</div></div>
+            <div class="case-stat cs-phys"><div class="v">3.7&times;BW</div><div class="l">Mid-Thigh Pull</div></div>
+          </div>
+          <div class="case-quotes">
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/UOS.jpg" class="round" alt="Team Sunderland"></div>
+              <div class="cq-body"><span class="k">Coach · Team Sunderland IPDP</span><p class="q">"High work rate and energy."</p><p class="a">Tony Loftus · Team Sunderland Head Coach</p></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-redhouse.png" alt="Red House School"></div>
+              <div class="cq-body"><span class="k">Reference · School sport</span><p class="q">"In defence, he defends at a high intensity, not allowing his man any time on the ball, and is rarely caught out of position in turnovers."</p><p class="a">Tom Thorogood · Red House School</p><a class="cq-ref" href="docs/reference-thorogood.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-proformance.jpg" class="round" alt="PROformance"></div>
+              <div class="cq-body"><span class="k">Reference · S&amp;C, 9 years</span><p class="q">"He works hard week in, week out, always giving 100%. I never have to encourage him to work hard — he does it naturally."</p><p class="a">Lee Moore · PROformance Athlete Development</p><a class="cq-ref" href="docs/reference-moore.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+          </div>          <div class="case-analysis"><p>Elite 5m burst and 34 km/h top speed give the acceleration to complete the press. Coach-verified work rate gives the appetite.</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="5" id="p5">
+        <div class="case">
+          <div class="case-banner"><div class="heads"><span class="role">Pride DNA · Game Sense</span><h3>Game sense — reading space, time and the picture to solve the game</h3></div></div>
+          <p class="case-lead">A Pride player <strong>reads the picture and acts on it</strong>. For the pivot, that's the decision loop of hold / set / turn / drive / finish — reading the defender, the wing runner and the space around all in one moment.</p>
+          <div class="ef-quote"><div class="ef-logo"><img src="img/ENG_FUTSAL_HORIZONTAL_RED-e1668661165486-768x362.webp" alt="England Futsal"></div><div class="ef-body"><div class="k">England Futsal · Pride DNA</div><div class="t">"Understand space &amp; time."</div></div><a class="ef-vid" data-dna="game-sense" role="button" tabindex="0" aria-label="Watch Game Sense highlights"><img src="img/tile-game-sense.jpg" style="object-position:50% 15%" alt="Game Sense highlights" loading="lazy"><span class="pl"><i class="fas fa-play"></i></span></a></div>
+          <div class="case-quotes">
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-redhouse.png" alt="Red House School"></div>
+              <div class="cq-body"><span class="k">Reference · School sport</span><p class="q">"He reads the game well, which allows him to be successful in winning 50/50s and interceptions, and repositions well to help progress the attack."</p><p class="a">Tom Thorogood · Red House School</p><a class="cq-ref" href="docs/reference-thorogood.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></div>
+              <div class="cq-body"><span class="k">Reference · 11 years</span><p class="q">"He plays with his head up and scans the pitch both with and without the ball, which allows him to take up excellent positions and make good decisions with the ball."</p><p class="a">Mark Hodgson · Brazilian Soccer Schools</p><a class="cq-ref" href="docs/reference-hodgson.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-df-coaching.svg" alt="DF Coaching"></div>
+              <div class="cq-body"><span class="k">Coach · DF Coaching</span><p class="q">"He analyses his performance and provides feedback on a detailed and capable level of tactical understanding for his age."</p><p class="a">Danny Fowler · UEFA A, Middlesbrough Academy</p><a class="cq-ref" href="docs/reference-fowler.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+          </div>          <div class="case-analysis"><p>Reads the game with his head up — scanning with and without the ball, spotting supporting runs, and picking the right option to hold, set, turn or finish.</p></div>
+        </div>
+      </div>
+
+      <div class="panel" data-panel="6" id="p6">
+        <div class="case">
+          <div class="case-banner"><div class="heads"><span class="role">Pride DNA · Technical Excellence</span><h3>Technical excellence — skilfully adaptable under pressure</h3></div></div>
+          <p class="case-lead">The Pride standard is <strong>consistent, not occasional</strong>. First touch, weight of pass, quality of set — all held under pressure from the defending pivot with the ball moving quickly around them.</p>
+          <div class="ef-quote"><div class="ef-logo"><img src="img/ENG_FUTSAL_HORIZONTAL_RED-e1668661165486-768x362.webp" alt="England Futsal"></div><div class="ef-body"><div class="k">England Futsal · Pride DNA</div><div class="t">"Skilfully adaptable under pressure."</div></div><a class="ef-vid" data-dna="technical-excellence" role="button" tabindex="0" aria-label="Watch Technical Excellence highlights"><img src="img/tile-technical-excellence.jpg" style="object-position:50% 60%" alt="Technical Excellence highlights" loading="lazy"><span class="pl"><i class="fas fa-play"></i></span></a></div>
+          <div class="case-stats">
+            <div class="case-stat"><div class="v">Two-footed</div><div class="l">Either side</div></div>
+          </div>
+          <div class="case-quotes">
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/UOS.jpg" class="round" alt="Team Sunderland"></div>
+              <div class="cq-body"><span class="k">Coach · Team Sunderland IPDP</span><p class="q">"Technically excellent with the ball."</p><p class="a">Tony Loftus · Team Sunderland Head Coach</p></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-df-coaching.svg" alt="DF Coaching"></div>
+              <div class="cq-body"><span class="k">Coach · DF Coaching</span><p class="q">"Joe has a lovely feel for the ball — he can manipulate it easily and freely between both feet and perform technical actions to a high, game-realistic level."</p><p class="a">Danny Fowler · UEFA A, Middlesbrough Academy</p><a class="cq-ref" href="docs/reference-fowler.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+            <div class="case-quote">
+              <div class="cq-logo"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></div>
+              <div class="cq-body"><span class="k">Reference · 11 years</span><p class="q">"Superb with both right and left foot in terms of close ball control, first touch and short passing."</p><p class="a">Mark Hodgson · Brazilian Soccer Schools</p><a class="cq-ref" href="docs/reference-hodgson.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+            </div>
+          </div>          <div class="case-analysis"><p>The coach's own verbatim word choice — "technically excellent" — is written into Joe's IPDP as a top-line strength alongside physical presence and 1v1 finishing.</p></div>
+        </div>
+      </div>
+
+      <!-- COACH / PSYCHOLOGICAL ROBUSTNESS PANEL -->
+      <div class="panel coach active" data-panel="coach" id="coach">
+        <div class="case">
+          <div class="case-banner"><div class="heads"><span class="role" style="color: var(--amber-deep);">Pride DNA · Emotional Intelligence</span><h3>Psychologically robust and emotionally intelligent within the Pride environment</h3></div></div>
+          <p class="coach-lead">Emotional Intelligence is the fourth pillar of the <strong>Pride DNA</strong> — and the one that never shows up on film. So it is evidenced two ways: by <strong>what Joe actually does</strong> — how he responds to setbacks, takes coaching and drives his own development — and by what the people who have coached and scouted him say, unprompted, from every stage of his career.</p>
+          <div class="ef-quote"><div class="ef-logo"><img src="img/ENG_FUTSAL_HORIZONTAL_RED-e1668661165486-768x362.webp" alt="England Futsal"></div><div class="ef-body"><div class="k">England Futsal · Pride DNA</div><div class="t">"Psychologically robust &amp; emotionally intelligent within the Pride environment."</div></div></div>
+          <div class="coach-sub">What the film can't show</div>
+          <div class="coach-ev">
+            <div class="ce-block wide">
+              <div class="h"><i class="fas fa-shield-halved"></i>Comes back from setbacks</div>
+              <p>Growth-related knee problems as a teenager put him out for <strong>nine months</strong> — he completed the rehab and came back. He fought through relegation seasons and heavy defeats at 16 with Grangetown without his head dropping. And when he twisted his ankle in the opening drill of the England U23 camp in Derby, he stayed for the afternoon classroom session, then immediately built a plan with his physio and S&amp;C coach to train around the injury and hold his fitness.</p>
+            </div>
+            <div class="ce-block">
+              <div class="h"><i class="fas fa-clipboard-check"></i>Acts on every coaching point</div>
+              <p>Feedback becomes action. Told to sharpen his scanning, he added VR scanning work and one-to-one cognitive coaching. Told to build core strength, he is on a structured programme running through to December. Every development-plan priority is matched by a concrete step he takes himself.</p>
+            </div>
+            <div class="ce-block">
+              <div class="h"><i class="fas fa-video"></i>Reviews his own game</div>
+              <p>He records and watches every match on Veo, and does one-to-one video analysis — scanning, turning and decision-making — the habit of a player who holds himself to account rather than waiting to be told.</p>
+            </div>
+            <div class="ce-block">
+              <div class="h"><i class="fas fa-dumbbell"></i>Relentless — and self-driven</div>
+              <p>Brazilian Soccer School from age four, strength &amp; conditioning from age seven, and today a self-built weekly programme across cognitive/scanning work, technical coaching, VR, S&amp;C, technical-fitness and futsal. The work rate every coach describes is a decade-deep habit.</p>
+            </div>
+            <div class="ce-block">
+              <div class="h"><i class="fas fa-users"></i>Leads, and gives back</div>
+              <p>Captain of numerous teams, and the player who set the training standards at Gateshead's academy. Off the court he coaches at Thornaby Women's FC, works as a Level 1 PT and assistant S&amp;C coach, referees, and has started his UEFA C coaching badge — real responsibility, carried at 18.</p>
+            </div>
+          </div>
+          <div class="coach-sub">In their words — independent voices</div>
+          <div class="coach-grid">
+            <div class="coach-card">
+              <span class="k">Character reference · School</span>
+              <p class="q">"A positive role model for his peers in terms of his effort, commitment and attitude. Captain of numerous school teams, and voted Head Boy — an excellent ambassador for the school."</p>
+              <div class="foot">
+                <div class="badge"><img src="img/logo-redhouse.png" alt="Red House School"></div>
+                <div class="who"><p class="a">Tom Thorogood</p><p class="src">Head of Years 9–11, Red House School</p><a class="cc-ref" href="docs/reference-thorogood.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+              </div>
+            </div>
+            <div class="coach-card">
+              <span class="k">Reference · 9 years</span>
+              <p class="q">"I have never met anyone as determined as Joe in terms of mindset and wanting to achieve at something. From the first session I could see how determined and committed he was. He is like a sponge. He listens, commits and I only need to show him something once and he's away with it."</p>
+              <div class="foot">
+                <div class="badge"><img src="img/logo-proformance.jpg" class="round" alt="PROformance"></div>
+                <div class="who"><p class="a">Lee Moore MSc ASCC</p><p class="src">Head Coach, PROformance Athlete Development</p><a class="cc-ref" href="docs/reference-moore.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+              </div>
+            </div>
+            <div class="coach-card">
+              <span class="k">Reference · Coaching</span>
+              <p class="q">"Psychologically Joe has an inner drive and confidence where he knows he's on a journey to achieve whatever the best outcome may be for him. He has confidence in his ability but never crosses that line into arrogance with it. He is very self-aware and conscientious."</p>
+              <div class="foot">
+                <div class="badge"><img src="img/logo-df-coaching.svg" alt="DF Coaching"></div>
+                <div class="who"><p class="a">Danny Fowler</p><p class="src">UEFA A Licence, DF Coaching / Middlesbrough Academy</p><a class="cc-ref" href="docs/reference-fowler.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+              </div>
+            </div>
+            <div class="coach-card">
+              <span class="k">Scout report</span>
+              <p class="q">"Despite carrying an injury and despite the early heavy scoreline against his team, Joe showed no visible signs of getting over-frustrated or blaming teammates after a mistake. Multiple instances of Joe offering advice to teammates. Showed other good leadership qualities such as encouraging and praising teammates throughout the game."</p>
+              <div class="foot">
+                <div class="badge"><img src="img/Doncaster_Rovers_F.C._logo.svg.webp" alt="Doncaster Rovers FC"></div>
+                <div class="who"><p class="a">Jack Manship</p><p class="src">Scout, Doncaster Rovers / Minnesota United</p></div>
+              </div>
+            </div>
+            <div class="coach-card">
+              <span class="k">Scout report</span>
+              <p class="q">"I sense a positive and encouraging character. Body language suggests a calm positivity. Confident to receive under pressure. Showed a high level of responsibility."</p>
+              <div class="foot">
+                <div class="badge"><img src="img/sheffield-united-logo-footylogos.png" alt="Sheffield United FC"></div>
+                <div class="who"><p class="a">Richard Eyley</p><p class="src">Scout, Sheffield United FC</p></div>
+              </div>
+            </div>
+            <div class="coach-card">
+              <span class="k">Reference · 11 years</span>
+              <p class="q">"He has the passion, desire and work rate that any team would love to have, but he is also a very pleasant and caring person who would do anything and everything to help those around him."</p>
+              <div class="foot">
+                <div class="badge"><img src="img/logo-bss.png" alt="Brazilian Soccer Schools"></div>
+                <div class="who"><p class="a">Mark Hodgson</p><p class="src">Head Coach, Brazilian Soccer Schools · 11 years</p><a class="cc-ref" href="docs/reference-hodgson.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i>View reference</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="case-analysis" style="margin-top: 22px;">
+            <p>Long-term coaches, independent scouts and his school — all unprompted, all describing the same mentality. The exact psychological profile the Pride environment is built for.</p>
+            <p style="margin-top: 8px;"><a href="references.html" style="font-weight: 700; color: var(--blue);">Full written references →</a></p>
+          </div>
+        </div>
+      </div>
+
+      </div>
+      </div>
+    </div>
+  </div>
+
+
+</div>
+
+<footer class="foot"><div class="wrap"><p>&copy; 2026 Joe Eason</p></div></footer>
+
+<script>
+const ham = document.getElementById('navHam'); const links = document.getElementById('navLinks');
+if (ham) { ham.addEventListener('click', () => links.classList.toggle('on')); links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('on'))); }
+document.querySelectorAll('.fi').forEach(el => { new IntersectionObserver((entries, obs) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }).observe(el); });
+
+function activatePivot(id){
+  document.querySelectorAll('.pv-cell').forEach(c => c.classList.toggle('active', c.dataset.target === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.dataset.panel === id));
+}
+document.querySelectorAll('.pv-cell').forEach(btn => btn.addEventListener('click', () => {
+  activatePivot(btn.dataset.target);
+  const panel = document.querySelector('.panel.active');
+  if (panel) {
+    panel.classList.remove('flash'); void panel.offsetWidth; panel.classList.add('flash');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}));
+
+function openFromHash() {
+  const h = window.location.hash;
+  let id = null;
+  if (h === '#coach') id = 'coach';
+  else { const m = h.match(/^#p(\d)$/); if (m) id = m[1]; }
+  if (id) {
+    activatePivot(id);
+    const panel = document.querySelector('.panel.active');
+    if (panel) {
+      panel.classList.remove('flash'); void panel.offsetWidth; panel.classList.add('flash');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+}
+window.addEventListener('hashchange', openFromHash);
+/* Run as soon as the page is parsed rather than waiting for every image to load,
+   so arriving from a homepage pop-up lands on the right section straight away;
+   run again on load in case images above it shifted the layout. */
+openFromHash();
+window.addEventListener('load', () => {
+  if (/^#(coach|p\d)$/.test(location.hash)) document.querySelector('.panel.active')?.scrollIntoView({ block: 'start' });
+});
+/* "See the full analysis" in the homepage highlights pop-up lands on the Pride DNA house.
+   Land again once fonts and images have settled so it doesn't drift. */
+if (location.hash === '#analysis') {
+  const landOnHouse = () => document.getElementById('analysis')?.scrollIntoView({ block: 'start' });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(landOnHouse);
+  window.addEventListener('load', () => { landOnHouse(); setTimeout(landOnHouse, 700); }, { once: true });
+}
+
+(function(){var we=document.getElementById('watchEmbed');if(!we)return;function play(){if(we.dataset.on)return;we.dataset.on='1';var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/pAU2eoXO0ZA?autoplay=1&rel=0&modestbranding=1&playsinline=1';f.title='The Making of a Pivot';f.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','');we.innerHTML='';we.appendChild(f);}we.addEventListener('click',play);we.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play();}});})();
+</script>
+<script src="dna-modal.js"></script>
+</body>
+</html>
